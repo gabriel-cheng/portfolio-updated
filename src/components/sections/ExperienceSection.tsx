@@ -1,8 +1,8 @@
 import { useCompanies } from "../../features/experiences/hooks/useCompanies";
-import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { DividedList } from "../ui/DividedList";
 import { ExperienceCard } from "../ui/ExperienceCard";
+import { MaintenanceNotice } from "../ui/MaintenanceNotice";
 import { Section } from "../ui/Section";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -39,20 +39,11 @@ export function ExperienceSection({
               Carregando experiências...
             </p>
           ) : isError ? (
-            <div className="py-10">
-              <p className="text-sm text-[var(--color-muted)]">
-                Não foi possível carregar as experiências profissionais.
-              </p>
-
-              <Button
-                variant="underline"
-                size="sm"
-                onClick={() => refetch()}
-                className="mt-3"
-              >
-                Tentar novamente
-              </Button>
-            </div>
+            <MaintenanceNotice
+              title="Experiências em manutenção"
+              description="Não foi possível carregar as experiências profissionais através do painel CMS. Por favor, tente novamente em instantes."
+              onRetry={() => refetch()}
+            />
           ) : companies.length === 0 ? (
             <p className="py-10 text-sm text-[var(--color-muted)]">
               Nenhuma experiência profissional disponível.
@@ -80,4 +71,3 @@ export function ExperienceSection({
     </Section>
   );
 }
-

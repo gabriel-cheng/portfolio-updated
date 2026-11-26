@@ -1,8 +1,8 @@
 import { useProjects } from "../../features/projects/hooks/useProjects";
 import type { Project } from "../../features/projects/types/project";
-import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { DividedList } from "../ui/DividedList";
+import { MaintenanceNotice } from "../ui/MaintenanceNotice";
 import { ProjectCard } from "../ui/ProjectCard";
 import { Section } from "../ui/Section";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -62,20 +62,11 @@ export function ProjectsSection({
               Carregando projetos...
             </p>
           ) : !isControlled && isError ? (
-            <div className="py-10">
-              <p className="text-sm text-[var(--color-muted)]">
-                Não foi possível carregar os projetos.
-              </p>
-
-              <Button
-                variant="underline"
-                size="sm"
-                onClick={() => refetch()}
-                className="mt-3"
-              >
-                Tentar novamente
-              </Button>
-            </div>
+            <MaintenanceNotice
+              title="Projetos em manutenção"
+              description="Não foi possível carregar os projetos através do painel CMS. Por favor, tente novamente em instantes."
+              onRetry={() => refetch()}
+            />
           ) : sortedProjects.length === 0 ? (
             <p className="py-10 text-sm text-[var(--color-muted)]">
               Nenhum projeto disponível no momento.

@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEducations } from "../../features/educations/hooks/useEducations";
 import { formatEducationPeriod } from "../../features/educations/utils/formatEducationPeriod";
-import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { DividedList } from "../ui/DividedList";
 import { EducationCard, type EducationItem } from "../ui/EducationCard";
+import { MaintenanceNotice } from "../ui/MaintenanceNotice";
 import { Section } from "../ui/Section";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -142,20 +142,11 @@ export function EducationSection({
                 Carregando formações acadêmicas...
               </p>
             ) : !isControlled && isError ? (
-              <div className="py-10">
-                <p className="text-sm text-[var(--color-muted)]">
-                  Não foi possível carregar as formações acadêmicas.
-                </p>
-
-                <Button
-                  variant="underline"
-                  size="sm"
-                  onClick={() => refetch()}
-                  className="mt-3"
-                >
-                  Tentar novamente
-                </Button>
-              </div>
+              <MaintenanceNotice
+                title="Formação acadêmica em manutenção"
+                description="Não foi possível carregar as formações acadêmicas através do painel CMS. Por favor, tente novamente em instantes."
+                onRetry={() => refetch()}
+              />
             ) : educations.length === 0 ? (
               <p className="py-10 text-sm text-[var(--color-muted)]">
                 Nenhuma formação acadêmica disponível.

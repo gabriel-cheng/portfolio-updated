@@ -5,6 +5,7 @@ export * from "./DividedList";
 export * from "./EducationCard";
 export * from "./ExperienceCard";
 export * from "./Logo";
+export * from "./MaintenanceNotice";
 export * from "./ProjectCard";
 export * from "./Section";
 export * from "./SectionHeading";
