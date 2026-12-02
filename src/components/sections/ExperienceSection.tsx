@@ -26,12 +26,15 @@ export function ExperienceSection({
   return (
     <Section id={id} borderTop className={className}>
       <Container className="py-24">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-          layout="stacked"
-        />
+        <div className="mb-16 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeading
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+            layout="stacked"
+            className="mb-0"
+          />
+        </div>
 
         <div className="relative">
           {isLoading ? (

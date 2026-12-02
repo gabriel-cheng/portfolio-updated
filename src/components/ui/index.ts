@@ -7,6 +7,7 @@ export * from "./ExperienceCard";
 export * from "./Logo";
 export * from "./MaintenanceNotice";
 export * from "./ProjectCard";
+export * from "./ResumeDownloadButton";
 export * from "./Section";
 export * from "./SectionHeading";
 export * from "./utils";

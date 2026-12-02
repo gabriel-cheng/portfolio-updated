@@ -2,6 +2,7 @@ import { ArrowDown } from "lucide-react";
 import { useMagnetic } from "../../hooks/useMagnetic";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
+import { ResumeDownloadButton } from "../ui/ResumeDownloadButton";
 import { Section } from "../ui/Section";
 import { cn } from "../ui/utils";
 
@@ -57,11 +58,13 @@ export function HeroSection({
             {description}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-6">
             <Button href={projectsHref} variant="underline">
               {buttonText}
               <ArrowDown size={15} />
             </Button>
+
+            <ResumeDownloadButton />
           </div>
         </div>
 

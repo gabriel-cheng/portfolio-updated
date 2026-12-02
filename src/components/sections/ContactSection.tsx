@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "../ui/Container";
+import { ResumeDownloadButton } from "../ui/ResumeDownloadButton";
 import { Section } from "../ui/Section";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -152,8 +153,12 @@ export function ContactSection({
           title={title}
           description={description}
           titleSize="large"
-          className="mb-12"
+          className="mb-8"
         />
+
+        <div className="mb-12">
+          <ResumeDownloadButton />
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {socials.map((social) => (
