@@ -157,7 +157,7 @@ export function ExperienceCard({
                 experience.technologies.length > 0 && (
                   <div className="mt-6 flex flex-wrap gap-2">
                     {experience.technologies.map((technology) => (
-                      <Badge key={technology} variant="subtle">
+                      <Badge key={technology} variant="outline">
                         {technology.replace(/\.$/, "")}
                       </Badge>
                     ))}
